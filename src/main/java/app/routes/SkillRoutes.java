@@ -14,8 +14,6 @@ public class SkillRoutes {
 
         return () -> {
             // Specialized Endpoints
-            //get("/guide/totalprice", skillController::getTotalPriceOfTrips, Role.ANYONE);
-            //put("/assign/{tripId}/guide/{guideId}", skillController::assignGuideToTrip, Role.USER);
 
             // CRUD Endpoints
             get("/", skillController::readAll, Role.ANYONE);

@@ -109,24 +109,24 @@ public class SkillDAO implements IDAO<SkillDTO, Integer>  {
         }
     }
 
-    public boolean AssignGuideToTrip(Integer tripId, Integer guideId)   {
-        try (EntityManager em = emf.createEntityManager()) {
-            em.getTransaction().begin();
-
-            Skill skill = em.find(Skill.class, tripId);
-            Candidate candidate = em.find(Candidate.class, guideId);
-
-            if (skill == null || candidate == null) {
-                em.getTransaction().commit();
-                return false;
-            }
-
-            skill.assignCandidate(candidate);
-            em.merge(skill);
-            em.getTransaction().commit();
-            return true;
-        }
-    }
+//    public boolean AssignGuideToTrip(Integer tripId, Integer guideId)   {
+//        try (EntityManager em = emf.createEntityManager()) {
+//            em.getTransaction().begin();
+//
+//            Skill skill = em.find(Skill.class, tripId);
+//            Candidate candidate = em.find(Candidate.class, guideId);
+//
+//            if (skill == null || candidate == null) {
+//                em.getTransaction().commit();
+//                return false;
+//            }
+//
+//            skill.assignCandidate(candidate);
+//            em.merge(skill);
+//            em.getTransaction().commit();
+//            return true;
+//        }
+//    }
 
     public List<SkillDTO> findAllSkillByCategory(Category category)  {
         try (EntityManager em = emf.createEntityManager())  {
@@ -141,7 +141,7 @@ public class SkillDAO implements IDAO<SkillDTO, Integer>  {
     public void populate() {
         EntityManagerFactory emf = HibernateConfig.getEntityManagerFactory();
 
-        try (EntityManager em = emf.createEntityManager())  {
+        try (EntityManager em = emf.createEntityManager()) {
             em.getTransaction().begin();
 
             // Create Roles and Users
@@ -149,30 +149,33 @@ public class SkillDAO implements IDAO<SkillDTO, Integer>  {
             User adminUser = new User("admin", "test");
             adminUser.addRole(adminRole);
 
-            // Create Candidates
-            Candidate daniel = new Candidate("Daniel", 10121314, "Higher Computer Science");
-            Candidate thomas = new Candidate("Thomas", 12131415, "Software Engineering");
-
-            // Create Skills (without candidate assignment yet)
+            // Create and persist skills first
             Skill java = new Skill("Java", Category.PROG_LANG, "General-purpose programming language");
             Skill htmlCss = new Skill("HTML/CSS", Category.FRONTEND, "Front-end and UI-related technologies");
             Skill junit = new Skill("JUnit", Category.TESTING, "Tools and frameworks for testing and QA");
             Skill react = new Skill("React", Category.FRAMEWORK, "Application frameworks and libraries");
             Skill python = new Skill("Python", Category.PROG_LANG, "General-purpose programming language");
 
-            // Assign skills to Daniel
+            em.persist(java);
+            em.persist(htmlCss);
+            em.persist(junit);
+            em.persist(react);
+            em.persist(python);
+
+            // Create Candidates
+            Candidate daniel = new Candidate("Daniel", 10121314, "Higher Computer Science");
+            Candidate thomas = new Candidate("Thomas", 12131415, "Software Engineering");
+
+            // Assign skills (now both can share Java!)
             daniel.addSkill(java);
             daniel.addSkill(htmlCss);
             daniel.addSkill(junit);
+
+            thomas.addSkill(java);  // Same Java instance
             thomas.addSkill(react);
-            thomas.addSkill(java);
             thomas.addSkill(python);
 
-            // Assign skills to Thomas
-            thomas.addSkill(python);
-            thomas.addSkill(react);
-
-            // Persist everything
+            // Persist candidates
             em.persist(adminRole);
             em.persist(adminUser);
             em.persist(daniel);
@@ -181,6 +184,8 @@ public class SkillDAO implements IDAO<SkillDTO, Integer>  {
             em.getTransaction().commit();
         }
     }
+
+}
 
 
     /*
@@ -239,6 +244,3 @@ public class SkillDAO implements IDAO<SkillDTO, Integer>  {
     }
 
      */
-
-
-}

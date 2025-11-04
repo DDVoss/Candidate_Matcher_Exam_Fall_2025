@@ -33,27 +33,31 @@ public class Candidate {
     @Column(name = "education_background", nullable = false)
     private String educationBackground;
 
-    @OneToMany(mappedBy = "candidate", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+//    @OneToMany(mappedBy = "candidate", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+//    private Set<Skill> skills = new HashSet<>();
+
+    @ManyToMany(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @JoinTable(
+            name = "candidate_skill",
+            joinColumns = @JoinColumn(name = "candidate_id"),
+            inverseJoinColumns = @JoinColumn(name = "skill_id")
+    )
     private Set<Skill> skills = new HashSet<>();
 
 
-    public void setSub(Set<Skill> subEntities)    {
-        if (subEntities != null) {
-            this.skills = subEntities;
-            for (Skill skill : subEntities) {
-                skill.setCandidate(this);
-            }
-        }
-    }
-
-
-    public void addSkill(Skill skill)  {
+    public void addSkill(Skill skill) {
         if (skill != null) {
             this.skills.add(skill);
-            skill.setCandidate(this);
+            skill.getCandidates().add(this);
         }
     }
 
+    public void removeSkill(Skill skill) {
+        if (skill != null) {
+            this.skills.remove(skill);
+            skill.getCandidates().remove(this);
+        }
+    }
 
     public Candidate(String name, Integer phone, String educationBackground) {
         this.name = name;

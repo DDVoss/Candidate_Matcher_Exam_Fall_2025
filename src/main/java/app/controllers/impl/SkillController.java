@@ -120,24 +120,6 @@ public class SkillController implements IController<SkillDTO, Integer> {
         ctx.json("Trip data populated");
     }
 
-    public void assignGuideToTrip(Context ctx) {
-        // Request
-        int tripId = ctx.pathParamAsClass("tripId", Integer.class).check(this::validatePrimaryKey, "Not a valid trip id").get();
-        int guideId = ctx.pathParamAsClass("guideId", Integer.class).get();
-
-        // Assign guide to trip
-        boolean success = dao.AssignGuideToTrip(tripId, guideId);
-
-        // Response
-        if (success) {
-            ctx.res().setStatus(200);
-            ctx.json("Guide assigned to trip successfully");
-        } else {
-            ctx.res().setStatus(404);
-            ctx.json("Trip or Guide not found");
-        }
-    }
-
 
     public void getSkillsByCategory(Context ctx) {
         // Request

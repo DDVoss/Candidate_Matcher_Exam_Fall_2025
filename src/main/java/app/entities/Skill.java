@@ -7,7 +7,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 @Getter
 @NoArgsConstructor
@@ -35,20 +37,8 @@ public class Skill {
     private String description;
 
     @Setter
-    @ManyToOne
-    @JoinColumn(name = "candidate_id", nullable = true)
-    private Candidate candidate;
-
-    public void assignCandidate(Candidate candidate) {
-        if (this.candidate != null) {
-            this.candidate.getSkills().remove(this);
-        }
-        this.candidate = candidate;
-        if (candidate != null) {
-            candidate.getSkills().add(this);
-        }
-    }
-
+    @ManyToMany(mappedBy = "skills", fetch = FetchType.LAZY)
+    private Set<Candidate> candidates = new HashSet<>();
 
     public Skill(String name, Category category, String description) {
         this.name = name;
