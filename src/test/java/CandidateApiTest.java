@@ -21,7 +21,7 @@ import static org.hamcrest.Matchers.*;
 @Testcontainers
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 
-public class TripApiTest {
+public class CandidateApiTest {
 
     private Javalin app;
     private static EntityManagerFactory emf;
