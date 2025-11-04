@@ -75,8 +75,8 @@ public class TripApiTest {
             em.createNativeQuery("TRUNCATE TABLE user_roles CASCADE").executeUpdate();
             em.createNativeQuery("TRUNCATE TABLE users CASCADE").executeUpdate();
             em.createNativeQuery("TRUNCATE TABLE roles RESTART IDENTITY CASCADE").executeUpdate();
-            em.createNativeQuery("TRUNCATE TABLE dom RESTART IDENTITY CASCADE").executeUpdate();
-            em.createNativeQuery("TRUNCATE TABLE sub RESTART IDENTITY CASCADE").executeUpdate();
+            em.createNativeQuery("TRUNCATE TABLE candidate RESTART IDENTITY CASCADE").executeUpdate();
+            em.createNativeQuery("TRUNCATE TABLE skill RESTART IDENTITY CASCADE").executeUpdate();
             em.getTransaction().commit();
         }
 
@@ -89,7 +89,7 @@ public class TripApiTest {
     void testReadById() {
         given()
                 .when()
-                .get("/api/v1/trip/1")
+                .get("/api/v1/candidates/1")
                 .then()
                 .statusCode(200)
                 .body("id", equalTo(1));
@@ -100,7 +100,7 @@ public class TripApiTest {
     void testReadAll() {
         given()
                 .when()
-                .get("/api/v1/trip")
+                .get("/api/v1/candidates")
                 .then()
                 .statusCode(200)
                 .body("size()", greaterThan(0));
@@ -108,14 +108,14 @@ public class TripApiTest {
 
     @Test
     void testCreateDomEntity() {
-        CandidateDTO newDom = new CandidateDTO(null, "Test Dom", "Test Description", "10203050", 4);
+        CandidateDTO newDom = new CandidateDTO(null, "Test Dom", 78945632, "Test Background", null);
 
         given()
                 .contentType("application/json")
                 .header("Authorization", "Bearer " + authToken)
                 .body(newDom)
                 .when()
-                .post("/api/v1/guide")
+                .post("/api/v1/candidates")
                 .then()
                 .statusCode(201)
                 .body("name", equalTo("Test Dom"));
@@ -123,45 +123,44 @@ public class TripApiTest {
 
     @Test
     void testUpdateDomEntity()  {
-        CandidateDTO newDom = new CandidateDTO(null, "Test Dom", "Test Description", "10203050", 4);
+        CandidateDTO newDom = new CandidateDTO(null, "Test Dom", 78945632, "Test Background", null);
 
         int createdId = given()
                 .contentType("application/json")
                 .header("Authorization", "Bearer " + authToken)
                 .body(newDom)
                 .when()
-                .post("/api/v1/guide")
+                .post("/api/v1/candidates")
                 .then()
                 .statusCode(201)
                 .extract()
                 .path("id");
 
-        CandidateDTO updatedDom = new CandidateDTO(null, "Updated Dom", "Updated Description", "99887766", 5);
+        CandidateDTO updatedDom = new CandidateDTO(null, "Test Dom - updated", 99887766, "Test Background - updated", null);
 
         given()
                 .contentType("application/json")
                 .header("Authorization", "Bearer " + authToken)
                 .body(updatedDom)
                 .when()
-                .put("/api/v1/guide/" + createdId)
+                .put("/api/v1/candidates/" + createdId)
                 .then()
                 .statusCode(200)
-                .body("name", equalTo("Updated Dom"))
-                .body("email", equalTo("Updated Description"))
-                .body("phone", equalTo("99887766"))
-                .body("yearsOfExperience", equalTo(5));
+                .body("name", equalTo("Test Dom - updated"))
+                .body("phone", equalTo(99887766))
+                .body("educationBackground", equalTo("Test Background - updated"));
     }
 
     @Test
     void testDeleteDomEntity() {
-        CandidateDTO newDom = new CandidateDTO(null, "Test Dom", "Test Description", "10203050", 4);
+        CandidateDTO newDom = new CandidateDTO(null, "Test Dom", 78945632, "Test Background", null);
 
         int createdId = given()
                 .contentType("application/json")
                 .header("Authorization", "Bearer " + authToken)
                 .body(newDom)
                 .when()
-                .post("/api/v1/guide")
+                .post("/api/v1/candidates")
                 .then()
                 .statusCode(201)
                 .extract()
@@ -170,13 +169,13 @@ public class TripApiTest {
         given()
                 .header("Authorization", "Bearer " + authToken)
                 .when()
-                .delete("/api/v1/guide/" + createdId)
+                .delete("/api/v1/candidates/" + createdId)
                 .then()
                 .statusCode(204);
 
         given()
                 .when()
-                .get("/api/v1/guide/" + createdId)
+                .get("/api/v1/candidates/" + createdId)
                 .then()
                 .statusCode(404);
     }

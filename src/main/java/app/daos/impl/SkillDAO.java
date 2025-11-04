@@ -58,17 +58,6 @@ public class SkillDAO implements IDAO<SkillDTO, Integer>  {
         try (EntityManager em = emf.createEntityManager()) {
             em.getTransaction().begin();
             Skill skill = new Skill(skillDTO);
-
-            // Handle Dom assignment
-//            if (skillDTO.getCandidate() != null && skillDTO.getCandidate().getId() != null) {
-//                Candidate candidate = em.find(Candidate.class, skillDTO.getCandidate().getId());
-//                if (candidate != null) {
-//                    skill.setCandidate(candidate);
-//                } else {
-//                    throw new IllegalArgumentException("Guide with id " + skillDTO.getCandidate().getId() + " not found");
-//                }
-//            }
-
             em.persist(skill);
             em.getTransaction().commit();
             return new SkillDTO(skill);
@@ -108,25 +97,6 @@ public class SkillDAO implements IDAO<SkillDTO, Integer>  {
             return skill != null;
         }
     }
-
-//    public boolean AssignGuideToTrip(Integer tripId, Integer guideId)   {
-//        try (EntityManager em = emf.createEntityManager()) {
-//            em.getTransaction().begin();
-//
-//            Skill skill = em.find(Skill.class, tripId);
-//            Candidate candidate = em.find(Candidate.class, guideId);
-//
-//            if (skill == null || candidate == null) {
-//                em.getTransaction().commit();
-//                return false;
-//            }
-//
-//            skill.assignCandidate(candidate);
-//            em.merge(skill);
-//            em.getTransaction().commit();
-//            return true;
-//        }
-//    }
 
     public List<SkillDTO> findAllSkillByCategory(Category category)  {
         try (EntityManager em = emf.createEntityManager())  {
