@@ -152,6 +152,45 @@ public class TripApiTest {
     }
 
     @Test
+    void testAssignSkillToCandidate() {
+        // Create a new candidate
+        CandidateDTO newCandidate = new CandidateDTO(null, "Test Candidate", 12345678, "Bachelor in IT", null);
+
+        int candidateId = given()
+                .contentType("application/json")
+                .header("Authorization", "Bearer " + authToken)
+                .body(newCandidate)
+                .when()
+                .post("/api/v1/candidates")
+                .then()
+                .statusCode(201)
+                .extract()
+                .path("id");
+
+        // Get an existing skill ID from the populated data (Java skill should have ID 1)
+        int skillId = 1;
+
+        // Assign the skill to the candidate
+        given()
+                .header("Authorization", "Bearer " + authToken)
+                .when()
+                .put("/api/v1/candidates/" + candidateId + "/skills/" + skillId)
+                .then()
+                .statusCode(200)
+                .body(equalTo("Skill assigned to candidate successfully"));
+
+        // Verify by getting the candidate
+        given()
+                .when()
+                .get("/api/v1/candidates/" + candidateId)
+                .then()
+                .statusCode(200)
+                .body("skills.size()", equalTo(1))
+                .body("skills[0].id", equalTo(skillId));
+    }
+
+
+    @Test
     void testDeleteDomEntity() {
         CandidateDTO newDom = new CandidateDTO(null, "Test Dom", 78945632, "Test Background", null);
 

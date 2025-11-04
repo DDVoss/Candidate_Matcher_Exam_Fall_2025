@@ -124,10 +124,10 @@ public class CandidateController implements IController<CandidateDTO, Integer> {
         // Response
         if (success) {
             ctx.res().setStatus(200);
-            ctx.json("Guide assigned to trip successfully");
+            ctx.json("Skill assigned to candidate successfully");
         } else {
             ctx.res().setStatus(404);
-            ctx.json("Trip or Guide not found");
+            ctx.json("Skill or candidate not found");
         }
     }
 

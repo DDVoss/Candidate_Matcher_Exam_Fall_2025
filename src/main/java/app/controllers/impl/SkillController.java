@@ -53,7 +53,7 @@ public class SkillController implements IController<SkillDTO, Integer> {
                 ctx.json(skillDTOList, SkillDTO.class);
             } else {
                 ctx.res().setStatus(404);
-                ctx.json("No trips found");
+                ctx.json("No skills found");
             }
         }
     }
@@ -85,7 +85,7 @@ public class SkillController implements IController<SkillDTO, Integer> {
             ctx.json(skillDTO, SkillDTO.class);
         } else {
             ctx.res().setStatus(404);
-            ctx.json("Trip not found");
+            ctx.json("Skill not found");
         }
     }
 
@@ -107,9 +107,9 @@ public class SkillController implements IController<SkillDTO, Integer> {
     @Override
     public SkillDTO validateEntity(Context ctx) {
         return ctx.bodyValidator(SkillDTO.class)
-                .check(h -> h.getName() != null && !h.getName().isEmpty(), "Trip name must be set")
-                .check(h -> h.getCategory() != null, "Trip category must be set")
-                .check(h -> h.getDescription() != null && !h.getDescription().isEmpty(), "Trip description must be set")
+                .check(h -> h.getName() != null && !h.getName().isEmpty(), "Skill name must be set")
+                .check(h -> h.getCategory() != null, "Skill category must be set")
+                .check(h -> h.getDescription() != null && !h.getDescription().isEmpty(), "Skill description must be set")
                 .get();
     }
 
@@ -117,7 +117,7 @@ public class SkillController implements IController<SkillDTO, Integer> {
     public void populate(Context ctx) {
         dao.populate();
         ctx.res().setStatus(200);
-        ctx.json("Trip data populated");
+        ctx.json("Data populated");
     }
 
 
@@ -137,7 +137,7 @@ public class SkillController implements IController<SkillDTO, Integer> {
                 ctx.json(trips, SkillDTO.class);
             } else {
                 ctx.res().setStatus(404);
-                ctx.json("No trips found for category: " + category);
+                ctx.json("No Skills found for category: " + category);
             }
         } catch (IllegalArgumentException e) {
             ctx.res().setStatus(400);
