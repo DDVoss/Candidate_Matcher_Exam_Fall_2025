@@ -4,6 +4,7 @@ import app.daos.IDAO;
 import app.dtos.CandidateDTO;
 import app.entities.Candidate;
 import app.entities.Skill;
+import app.enums.Category;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.TypedQuery;
@@ -28,9 +29,9 @@ public class CandidateDAO implements IDAO<CandidateDTO, Integer> {
 
     @Override
     public CandidateDTO read(Integer id) {
-        try (EntityManager em = emf.createEntityManager())  {
+        try (EntityManager em = emf.createEntityManager()) {
             Candidate candidate = em.find(Candidate.class, id);
-            if (candidate != null)  {
+            if (candidate != null) {
                 return new CandidateDTO(candidate);
             } else {
                 return null;
@@ -59,7 +60,7 @@ public class CandidateDAO implements IDAO<CandidateDTO, Integer> {
 
     @Override
     public CandidateDTO update(Integer integer, CandidateDTO candidateDTO) {
-        try (EntityManager em = emf.createEntityManager())  {
+        try (EntityManager em = emf.createEntityManager()) {
             em.getTransaction().begin();
             Candidate candidate = em.find(Candidate.class, integer);
             candidate.setName(candidateDTO.getName());
@@ -73,10 +74,10 @@ public class CandidateDAO implements IDAO<CandidateDTO, Integer> {
 
     @Override
     public void delete(Integer integer) {
-        try (EntityManager em = emf.createEntityManager())  {
+        try (EntityManager em = emf.createEntityManager()) {
             em.getTransaction().begin();
             Candidate candidate = em.find(Candidate.class, integer);
-            if (candidate != null)  {
+            if (candidate != null) {
                 em.remove(candidate);
             }
             em.getTransaction().commit();
@@ -85,7 +86,7 @@ public class CandidateDAO implements IDAO<CandidateDTO, Integer> {
 
     @Override
     public boolean validatePrimaryKey(Integer integer) {
-        try (EntityManager em = emf.createEntityManager())  {
+        try (EntityManager em = emf.createEntityManager()) {
             Candidate candidate = em.find(Candidate.class, integer);
             return candidate != null;
 
@@ -96,18 +97,31 @@ public class CandidateDAO implements IDAO<CandidateDTO, Integer> {
         try (EntityManager em = emf.createEntityManager()) {
             em.getTransaction().begin();
 
-            Skill skill = em.find(Skill.class, skillId);
             Candidate candidate = em.find(Candidate.class, candidateId);
+            Skill skill = em.find(Skill.class, skillId);
 
             if (skill == null || candidate == null) {
                 em.getTransaction().commit();
                 return false;
             }
 
-            skill.assignCandidate(candidate);
-            em.merge(skill);
+            candidate.addSkill(skill);
+            em.merge(candidate);
             em.getTransaction().commit();
             return true;
         }
     }
+
+    public List<CandidateDTO> findCandidatesBySkillCategory(Category category) {
+        try (EntityManager em = emf.createEntityManager()) {
+            TypedQuery<CandidateDTO> query = em.createQuery(
+                    "SELECT DISTINCT new app.dtos.CandidateDTO(c) FROM Candidate c JOIN c.skills s WHERE s.category = :category",
+                    CandidateDTO.class
+            );
+            query.setParameter("category", category);
+            return query.getResultList();
+        }
+    }
+
 }
+

@@ -34,12 +34,12 @@ public class Candidate {
     private String educationBackground;
 
     @OneToMany(mappedBy = "candidate", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    private Set<Skill> subEntities = new HashSet<>();
+    private Set<Skill> skills = new HashSet<>();
 
 
     public void setSub(Set<Skill> subEntities)    {
         if (subEntities != null) {
-            this.subEntities = subEntities;
+            this.skills = subEntities;
             for (Skill skill : subEntities) {
                 skill.setCandidate(this);
             }
@@ -47,9 +47,9 @@ public class Candidate {
     }
 
 
-    public void addTrip(Skill skill)  {
+    public void addSkill(Skill skill)  {
         if (skill != null) {
-            this.subEntities.add(skill);
+            this.skills.add(skill);
             skill.setCandidate(this);
         }
     }

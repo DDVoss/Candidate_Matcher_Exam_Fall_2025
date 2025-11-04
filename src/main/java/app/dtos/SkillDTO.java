@@ -17,7 +17,6 @@ public class SkillDTO {
     private String name;
     private Category category;
     private String description;
-    private CandidateDTO candidate;
 
 
     public SkillDTO(Skill skill)   {
@@ -25,7 +24,6 @@ public class SkillDTO {
         this.name = skill.getName();
         this.category = skill.getCategory();
         this.description = skill.getDescription();
-        this.candidate = skill.getCandidate() != null ? new CandidateDTO(skill.getCandidate()) : null;
     }
 
 }

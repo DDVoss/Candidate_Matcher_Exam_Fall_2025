@@ -138,17 +138,6 @@ public class SkillController implements IController<SkillDTO, Integer> {
         }
     }
 
-    public void getTotalPriceOfTrips(Context ctx) {
-        double totalPrice = dao.findTotalPriceForTrips();
-
-        if (totalPrice >= 0) {
-            ctx.res().setStatus(200);
-            ctx.json("Total price of all trips: " + totalPrice);
-        } else {
-            ctx.res().setStatus(500);
-            ctx.json("Error calculating total price");
-        }
-    }
 
     public void getSkillsByCategory(Context ctx) {
         // Request

@@ -7,7 +7,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Getter
@@ -37,25 +36,25 @@ public class Skill {
 
     @Setter
     @ManyToOne
-    @JoinColumn(name = "candidate_id", nullable = false)
+    @JoinColumn(name = "candidate_id", nullable = true)
     private Candidate candidate;
 
     public void assignCandidate(Candidate candidate) {
         if (this.candidate != null) {
-            this.candidate.getSubEntities().remove(this);
+            this.candidate.getSkills().remove(this);
         }
         this.candidate = candidate;
         if (candidate != null) {
-            candidate.getSubEntities().add(this);
+            candidate.getSkills().add(this);
         }
     }
 
 
-    public Skill(String name, Category category, String description, Candidate candidate) {
+    public Skill(String name, Category category, String description) {
         this.name = name;
         this.category = category;
         this.description = description;
-        this.candidate = candidate;
+        //this.candidate = candidate;
     }
 
     public Skill(SkillDTO skillDTO) {
@@ -74,12 +73,12 @@ public class Skill {
         Skill skill = (Skill) o;
         return Objects.equals(name, skill.name) &&
                 Objects.equals(category, skill.category) &&
-                Objects.equals(description, skill.description) &&
-                Objects.equals(candidate, skill.candidate);
+                Objects.equals(description, skill.description);
+                //Objects.equals(candidate, skill.candidate);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, category, description, candidate);
+        return Objects.hash(name, category, description);
     }
 }

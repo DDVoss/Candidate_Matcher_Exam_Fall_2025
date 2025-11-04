@@ -13,6 +13,7 @@ public class CandidateRoutes {
         return () -> {
             // Specialized Endpoints
             put("/{candidateId}/skills/{skillId}", candidateController::assignSkillToCandidate, Role.USER);
+
             // CRUD endpoints
             get("/", candidateController::readAll, Role.ANYONE);
             post("/", candidateController::create, Role.USER);

@@ -5,6 +5,7 @@ import app.controllers.IController;
 import app.daos.impl.CandidateDAO;
 import app.dtos.CandidateDTO;
 import app.dtos.SkillDTO;
+import app.enums.Category;
 import io.javalin.http.Context;
 import jakarta.persistence.EntityManagerFactory;
 
@@ -39,18 +40,23 @@ public class CandidateController implements IController<CandidateDTO, Integer> {
 
     @Override
     public void readAll(Context ctx) {
-        // Request
-        List<CandidateDTO> candidateDTOList = dao.readAll();
+        String categoryParam = ctx.queryParam("category");
 
-        // Response
-        if (candidateDTOList != null && !candidateDTOList.isEmpty()) {
-            ctx.res().setStatus(200);
-            ctx.json(candidateDTOList, SkillDTO.class);
+        if (categoryParam != null && !categoryParam.isEmpty()) {
+            getCandidatesBySkillCategory(ctx);
         } else {
-            ctx.res().setStatus(404);
-            ctx.json("No candidates found");
+            List<CandidateDTO> candidateDTOList = dao.readAll();
+
+            if (candidateDTOList != null && !candidateDTOList.isEmpty()) {
+                ctx.res().setStatus(200);
+                ctx.json(candidateDTOList, CandidateDTO.class);
+            } else {
+                ctx.res().setStatus(404);
+                ctx.json("No candidates found");
+            }
         }
     }
+
 
     @Override
     public void create(Context ctx) {
@@ -124,4 +130,26 @@ public class CandidateController implements IController<CandidateDTO, Integer> {
             ctx.json("Trip or Guide not found");
         }
     }
+
+    public void getCandidatesBySkillCategory(Context ctx) {
+        String categoryParam = ctx.queryParam("category");
+
+        try {
+            Category category = Category.valueOf(categoryParam.toUpperCase());
+
+            List<CandidateDTO> candidates = dao.findCandidatesBySkillCategory(category);
+
+            if (candidates != null && !candidates.isEmpty()) {
+                ctx.res().setStatus(200);
+                ctx.json(candidates, CandidateDTO.class);
+            } else {
+                ctx.res().setStatus(404);
+                ctx.json("No candidates found for category: " + category);
+            }
+        } catch (IllegalArgumentException e) {
+            ctx.res().setStatus(400);
+            ctx.json("Invalid category: " + categoryParam);
+        }
+    }
+
 }

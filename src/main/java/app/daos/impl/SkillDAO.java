@@ -60,14 +60,14 @@ public class SkillDAO implements IDAO<SkillDTO, Integer>  {
             Skill skill = new Skill(skillDTO);
 
             // Handle Dom assignment
-            if (skillDTO.getCandidate() != null && skillDTO.getCandidate().getId() != null) {
-                Candidate candidate = em.find(Candidate.class, skillDTO.getCandidate().getId());
-                if (candidate != null) {
-                    skill.setCandidate(candidate);
-                } else {
-                    throw new IllegalArgumentException("Guide with id " + skillDTO.getCandidate().getId() + " not found");
-                }
-            }
+//            if (skillDTO.getCandidate() != null && skillDTO.getCandidate().getId() != null) {
+//                Candidate candidate = em.find(Candidate.class, skillDTO.getCandidate().getId());
+//                if (candidate != null) {
+//                    skill.setCandidate(candidate);
+//                } else {
+//                    throw new IllegalArgumentException("Guide with id " + skillDTO.getCandidate().getId() + " not found");
+//                }
+//            }
 
             em.persist(skill);
             em.getTransaction().commit();
@@ -128,19 +128,6 @@ public class SkillDAO implements IDAO<SkillDTO, Integer>  {
         }
     }
 
-    public double findTotalPriceForTrips()    {
-        try (EntityManager em = emf.createEntityManager()) {
-            TypedQuery <Double> query = em.createQuery("SELECT SUM(t.price) FROM Skill t", Double.class);
-            Double totalPrice = query.getSingleResult();
-
-            if (totalPrice != null) {
-                return totalPrice;
-            } else {
-                return 0.0;
-            }
-        }
-    }
-
     public List<SkillDTO> findAllSkillByCategory(Category category)  {
         try (EntityManager em = emf.createEntityManager())  {
             TypedQuery <SkillDTO> query = em.createQuery(
@@ -159,28 +146,44 @@ public class SkillDAO implements IDAO<SkillDTO, Integer>  {
 
             // Create Roles and Users
             Role adminRole = new Role("ADMIN");
-
             User adminUser = new User("admin", "test");
-
-            // Assign admin role to admin user
             adminUser.addRole(adminRole);
 
-            // Create Sample entities
-            Candidate daniel = new Candidate("Daniel", 10121314,"Higher Computer Science");
-            Set<Skill> danielSubEntities = getDanielsSkills(daniel);
-            daniel.setSub(danielSubEntities);
+            // Create Candidates
+            Candidate daniel = new Candidate("Daniel", 10121314, "Higher Computer Science");
+            Candidate thomas = new Candidate("Thomas", 12131415, "Software Engineering");
 
+            // Create Skills (without candidate assignment yet)
+            Skill java = new Skill("Java", Category.PROG_LANG, "General-purpose programming language");
+            Skill htmlCss = new Skill("HTML/CSS", Category.FRONTEND, "Front-end and UI-related technologies");
+            Skill junit = new Skill("JUnit", Category.TESTING, "Tools and frameworks for testing and QA");
+            Skill react = new Skill("React", Category.FRAMEWORK, "Application frameworks and libraries");
+            Skill python = new Skill("Python", Category.PROG_LANG, "General-purpose programming language");
 
+            // Assign skills to Daniel
+            daniel.addSkill(java);
+            daniel.addSkill(htmlCss);
+            daniel.addSkill(junit);
+            thomas.addSkill(react);
+            thomas.addSkill(java);
+            thomas.addSkill(python);
+
+            // Assign skills to Thomas
+            thomas.addSkill(python);
+            thomas.addSkill(react);
+
+            // Persist everything
             em.persist(adminRole);
             em.persist(adminUser);
             em.persist(daniel);
-
+            em.persist(thomas);
 
             em.getTransaction().commit();
         }
-
     }
 
+
+    /*
     @NotNull
     private static Set<Skill> getDanielsSkills(Candidate daniel) {
         Skill skill1 = new Skill(
@@ -207,6 +210,35 @@ public class SkillDAO implements IDAO<SkillDTO, Integer>  {
         Skill[] skillArray = {skill1, skill2, skill3};
         return Set.of(skillArray);
     }
+
+    @NotNull
+    private static Set<Skill> getThomasSkills(Candidate thomas) {
+        Skill skill1 = new Skill(
+                "Phyton",
+                Category.PROG_LANG,
+                "General-purpose programming languages",
+                thomas
+        );
+
+        Skill skill2 = new Skill(
+                "Java",
+                Category.PROG_LANG,
+                "General-purpose programming languages",
+                thomas
+        );
+
+        Skill skill3 = new Skill(
+                "React",
+                Category.FRAMEWORK,
+                "Application frameworks and libraries",
+                thomas
+        );
+
+        Skill[] skillArray = {skill1, skill2, skill3};
+        return Set.of(skillArray);
+    }
+
+     */
 
 
 }
