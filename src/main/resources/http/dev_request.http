@@ -1,0 +1,43 @@
+### 1. Populate the database with initial data
+POST {{url}}/populate
+
+### 2. Login as the admin user (created by populate)
+POST {{url}}/auth/login
+
+{
+    "username": "admin",
+    "password": "test"
+}
+> {%
+    client.global.set("jwt_token", response.body.token);
+    client.log("Admin logged in, token stored");
+%}
+
+### 3. Register a new regular user
+POST {{url}}/auth/register
+
+{
+    "username": "user",
+    "password": "test123"
+}
+
+### 4. Admin assigns ADMIN role to the new user
+POST {{url}}/auth/user/addrole
+Content-Type: application/json
+Authorization: Bearer {{jwt_token}}
+
+{
+  "role": "ADMIN"
+}
+
+### 5. Login as the newly promoted admin user
+POST {{url}}/auth/login
+
+{
+    "username": "user",
+    "password": "test123"
+}
+> {%
+    client.global.set("jwt_token", response.body.token);
+    client.log("New admin user logged in");
+%}
