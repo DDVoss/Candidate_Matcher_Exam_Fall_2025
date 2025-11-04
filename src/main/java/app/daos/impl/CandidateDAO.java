@@ -3,6 +3,7 @@ package app.daos.impl;
 import app.daos.IDAO;
 import app.dtos.CandidateDTO;
 import app.entities.Candidate;
+import app.entities.Skill;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.TypedQuery;
@@ -88,6 +89,25 @@ public class CandidateDAO implements IDAO<CandidateDTO, Integer> {
             Candidate candidate = em.find(Candidate.class, integer);
             return candidate != null;
 
+        }
+    }
+
+    public boolean AssignSkillToCandidate(Integer candidateId, Integer skillId) {
+        try (EntityManager em = emf.createEntityManager()) {
+            em.getTransaction().begin();
+
+            Skill skill = em.find(Skill.class, skillId);
+            Candidate candidate = em.find(Candidate.class, candidateId);
+
+            if (skill == null || candidate == null) {
+                em.getTransaction().commit();
+                return false;
+            }
+
+            skill.assignCandidate(candidate);
+            em.merge(skill);
+            em.getTransaction().commit();
+            return true;
         }
     }
 }

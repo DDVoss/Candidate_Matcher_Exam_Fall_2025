@@ -8,16 +8,16 @@ import static io.javalin.apibuilder.ApiBuilder.*;
 
 public class Routes {
 
-    private final SubRoutes subRoutes = new SubRoutes();
-    private final DomRoutes domRoutes = new DomRoutes();
+    private final SkillRoutes skillRoutes = new SkillRoutes();
+    private final CandidateRoutes candidateRoutes = new CandidateRoutes();
     private final SkillController skillController = new SkillController();
 
     public EndpointGroup getRoutes() {
         return () -> {
             get("/", ctx -> ctx.result("Welcome to the API"));
             post("/populate", skillController::populate, Role.ANYONE);
-            path("/trip", subRoutes.getRoutes());
-            path("/guide", domRoutes.getRoutes());
+            path("/skills", skillRoutes.getRoutes());
+            path("/candidates", candidateRoutes.getRoutes());
         };
     }
 }

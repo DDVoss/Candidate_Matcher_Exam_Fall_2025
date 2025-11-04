@@ -6,7 +6,7 @@ import io.javalin.apibuilder.EndpointGroup;
 
 import static io.javalin.apibuilder.ApiBuilder.*;
 
-public class SubRoutes {
+public class SkillRoutes {
 
     private final SkillController skillController = new SkillController();
 
@@ -14,8 +14,8 @@ public class SubRoutes {
 
         return () -> {
             // Specialized Endpoints
-            get("/guide/totalprice", skillController::getTotalPriceOfTrips, Role.ANYONE);
-            put("/assign/{tripId}/guide/{guideId}", skillController::assignGuideToTrip, Role.USER);
+            //get("/guide/totalprice", skillController::getTotalPriceOfTrips, Role.ANYONE);
+            //put("/assign/{tripId}/guide/{guideId}", skillController::assignGuideToTrip, Role.USER);
 
             // CRUD Endpoints
             get("/", skillController::readAll, Role.ANYONE);

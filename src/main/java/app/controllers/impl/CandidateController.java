@@ -106,4 +106,22 @@ public class CandidateController implements IController<CandidateDTO, Integer> {
                 .check(g -> g.getEducationBackground() != null && !g.getEducationBackground().isEmpty(), "Education background must not be empty")
                 .get();
     }
+
+    public void assignSkillToCandidate(Context ctx) {
+        // Request
+        int skillId = ctx.pathParamAsClass("skillId", Integer.class).check(this::validatePrimaryKey, "Not a valid trip id").get();
+        int candidateId = ctx.pathParamAsClass("candidateId", Integer.class).get();
+
+        // Assign guide to trip
+        boolean success = dao.AssignSkillToCandidate(candidateId, skillId);
+
+        // Response
+        if (success) {
+            ctx.res().setStatus(200);
+            ctx.json("Guide assigned to trip successfully");
+        } else {
+            ctx.res().setStatus(404);
+            ctx.json("Trip or Guide not found");
+        }
+    }
 }

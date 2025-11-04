@@ -42,7 +42,7 @@ public class SkillController implements IController<SkillDTO, Integer> {
         String categoryParam = ctx.queryParam("category");
 
         if (categoryParam != null && !categoryParam.isEmpty())  {
-            getTripsByCategory(ctx);
+            getSkillsByCategory(ctx);
         } else {
             // Request
             List<SkillDTO> skillDTOList = dao.readAll();
@@ -150,12 +150,12 @@ public class SkillController implements IController<SkillDTO, Integer> {
         }
     }
 
-    public void getTripsByCategory(Context ctx) {
+    public void getSkillsByCategory(Context ctx) {
         // Request
         String categoryParam = ctx.queryParam("category");
 
         try {
-            Category category = Category.valueOf(categoryParam);
+            Category category = Category.valueOf(categoryParam.toUpperCase());
 
             // DTO
             List<SkillDTO> trips = dao.findAllSkillByCategory(category);

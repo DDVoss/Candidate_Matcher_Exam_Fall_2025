@@ -60,14 +60,14 @@ public class SkillDAO implements IDAO<SkillDTO, Integer>  {
             Skill skill = new Skill(skillDTO);
 
             // Handle Dom assignment
-//            if (skillDTO.getGuide() != null && skillDTO.getGuide().getId() != null) {
-//                Candidate candidate = em.find(Candidate.class, skillDTO.getGuide().getId());
-//                if (candidate != null) {
-//                    skill.setCandidate(candidate);
-//                } else {
-//                    throw new IllegalArgumentException("Guide with id " + skillDTO.getGuide().getId() + " not found");
-//                }
-//            }
+            if (skillDTO.getCandidate() != null && skillDTO.getCandidate().getId() != null) {
+                Candidate candidate = em.find(Candidate.class, skillDTO.getCandidate().getId());
+                if (candidate != null) {
+                    skill.setCandidate(candidate);
+                } else {
+                    throw new IllegalArgumentException("Guide with id " + skillDTO.getCandidate().getId() + " not found");
+                }
+            }
 
             em.persist(skill);
             em.getTransaction().commit();
