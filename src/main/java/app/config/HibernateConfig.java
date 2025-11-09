@@ -14,6 +14,9 @@ import org.hibernate.service.ServiceRegistry;
 
 import java.util.Properties;
 
+/// HibernateConfig is a singleton class that centralizes all database configuration
+/// and provides an EntityManagerFactory for use throughout the application.
+
 public class HibernateConfig {
 
     private static EntityManagerFactory emf;

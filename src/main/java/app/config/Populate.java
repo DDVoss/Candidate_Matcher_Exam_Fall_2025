@@ -42,12 +42,12 @@ public class Populate {
             Candidate daniel = new Candidate("Daniel", 10121314, "Higher Computer Science");
             Candidate thomas = new Candidate("Thomas", 12131415, "Software Engineering");
 
-            // Assign skills (now both can share Java!)
+            // Assign skills
             daniel.addSkill(java);
             daniel.addSkill(htmlCss);
             daniel.addSkill(junit);
 
-            thomas.addSkill(java);  // Same Java instance
+            thomas.addSkill(java);
             thomas.addSkill(react);
             thomas.addSkill(python);
 

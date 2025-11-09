@@ -14,6 +14,8 @@ import io.javalin.http.Context;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/// Application configuration is for Javalin server setup, including routes, exception handling, and request logging.
+
 public class ApplicationConfig {
 
     private static Routes routes = new Routes();
